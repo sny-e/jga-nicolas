@@ -12,7 +12,7 @@ test("WEEKENDS: vier Wochenenden chronologisch mit Favorit und Hinweis", () => {
   assert.deepEqual(JGA.WEEKENDS.map(w => w.key), ["w1", "w2", "w3", "w4"]);
   assert.equal(JGA.WEEKENDS[3].label, "Fr 9. – So 11. April");
   assert.equal(JGA.WEEKENDS[3].favorite, true);
-  assert.equal(JGA.WEEKENDS[2].note, "Nicolas bekommt den Freitag wahrscheinlich nicht frei");
+  assert.equal(JGA.WEEKENDS[2].note, "De Nicolas chan am Fritig wahrschindli nöd frei neh");
   assert.equal(JGA.WEEKENDS[0].label, "Fr 26. – So 28. Februar");
 });
 
@@ -24,18 +24,18 @@ test("validate: leeres Objekt meldet alle Pflichtfelder", () => {
 
 test("validate: Name nur aus Leerzeichen gilt als leer", () => {
   const d = full(); d.name = "   ";
-  assert.equal(JGA.validate(d).errors.name, "Bitte deinen Namen eintragen.");
+  assert.equal(JGA.validate(d).errors.name, "Bitte trag din Name ih.");
 });
 
 test("validate: fehlendes Wochenende", () => {
   const d = full(); delete d.avail.w2;
-  assert.equal(JGA.validate(d).errors.w2, "Bitte für jedes Wochenende eine Antwort wählen.");
+  assert.equal(JGA.validate(d).errors.w2, "Bitte bi jedem Wuchenend öpis uswähle.");
 });
 
 test("validate: Budget nur ganze Zahl > 0", () => {
   for (const bad of ["400.-", "ca. 400", "0", "-50", "400.5", "", " "]) {
     const d = full(); d.budget = bad;
-    assert.equal(JGA.validate(d).errors.budget, "Bitte eine ganze Zahl in CHF eingeben.", bad);
+    assert.equal(JGA.validate(d).errors.budget, "Bitte e ganzi Zahl in CHF igeh.", bad);
   }
   const d = full(); d.budget = " 400 ";
   assert.equal(JGA.validate(d).errors.budget, undefined);
@@ -51,9 +51,9 @@ test("buildPayload: Klartext-Felder für die Mail", () => {
   assert.equal(p.subject, "JGA-Fragebogen – Max Muster");
   assert.equal(p.from_name, "JGA-Fragebogen");
   assert.equal(p["Name"], "Max Muster");
-  assert.equal(p["Fr 9. – So 11. April"], "Kann");
-  assert.equal(p["Fr 19. – So 21. März"], "Vielleicht");
-  assert.equal(p["Fr 26. – So 28. Februar"], "Kann nicht");
+  assert.equal(p["Fr 9. – So 11. April"], "Gaht");
+  assert.equal(p["Fr 19. – So 21. März"], "Vilicht");
+  assert.equal(p["Fr 26. – So 28. Februar"], "Gaht nöd");
   assert.equal(p["Budget max. (CHF)"], "400");
   assert.equal(p["Destination"], "–");
   assert.equal(p["Aktivitäten"], "Rafting");
@@ -75,8 +75,8 @@ test("buildPayload: fehlende Stimmung als Strich", () => {
 });
 
 test("buildResult: Erfolg und Fehler", () => {
-  assert.deepEqual(JGA.buildResult(true, { success: true }), { ok: true, message: "Danke! Deine Antworten sind angekommen." });
-  const fail = { ok: false, message: "Senden hat nicht geklappt. Prüfe deine Verbindung und versuche es nochmals." };
+  assert.deepEqual(JGA.buildResult(true, { success: true }), { ok: true, message: "Dini Antworte sind acho." });
+  const fail = { ok: false, message: "Abschicke hät nöd klappt. Prüef dini Verbindig und probier's nomal." };
   assert.deepEqual(JGA.buildResult(false, null), fail);
   assert.deepEqual(JGA.buildResult(true, { success: false }), fail);
 });

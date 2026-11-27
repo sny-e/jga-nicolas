@@ -3,7 +3,7 @@
   "use strict";
   var JGA = window.JGA;
   var ENDPOINT = "https://api.web3forms.com/submit";
-  var NOT_READY = "Formular noch nicht freigeschaltet.";
+  var NOT_READY = "Formular isch no nöd freigschaltet.";
   var $ = function (id) { return document.getElementById(id); };
 
   function el(tag, attrs, text) {
@@ -40,7 +40,7 @@
   var moodBox = $("mood");
   [1, 2, 3, 4, 5].forEach(function (n) {
     var l = pill("mood", String(n), String(n));
-    if (n === 1) l.querySelector("input").setAttribute("aria-label", "1 – Gemütlich");
+    if (n === 1) l.querySelector("input").setAttribute("aria-label", "1 – Gmüetlich");
     if (n === 5) l.querySelector("input").setAttribute("aria-label", "5 – Eskalation");
     moodBox.appendChild(l);
   });
@@ -63,7 +63,7 @@
     $("err-name").textContent = errors.name || "";
     $("err-budget").textContent = errors.budget || "";
     var wkErr = JGA.WEEKENDS.some(function (w) { return errors[w.key]; });
-    $("err-weekends").textContent = wkErr ? "Bitte für jedes Wochenende eine Antwort wählen." : "";
+    $("err-weekends").textContent = wkErr ? JGA.MSG.weekend : "";
     JGA.WEEKENDS.forEach(function (w) {
       document.querySelector('.wk[data-key="' + w.key + '"]').classList.toggle("has-error", !!errors[w.key]);
     });
@@ -93,8 +93,8 @@
 
   function thanks(name) {
     var box = el("section", { class: "thanks" });
-    box.appendChild(el("h2", {}, "Danke, " + name + "!"));
-    box.appendChild(el("p", {}, "Deine Antworten sind angekommen. Wir melden uns, sobald Datum und Ziel feststehen."));
+    box.appendChild(el("h2", {}, "Ich küsse dein Herz, " + name + "!"));
+    box.appendChild(el("p", {}, "Dini Antworte sind acho. Sobald Datum und Ziel stönd, ghörsch vo eus."));
     $("main").replaceChildren(box);
     window.scrollTo(0, 0);
   }
@@ -116,7 +116,7 @@
     sending = true;
     var btn = $("send");
     btn.disabled = true;
-    btn.textContent = "Wird gesendet …";
+    btn.textContent = "Am Abschicke …";
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -128,7 +128,7 @@
         if (r.ok) { thanks(data.name.trim()); return; }
         sending = false;
         btn.disabled = false;
-        btn.textContent = "Antworten senden";
+        btn.textContent = "Abschicke";
         status.textContent = r.message;
       });
   });

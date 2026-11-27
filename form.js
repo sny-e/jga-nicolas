@@ -5,18 +5,18 @@
   var WEEKENDS = [
     { key: "w1", label: "Fr 26. – So 28. Februar", tag: "Alternative" },
     { key: "w2", label: "Fr 19. – So 21. März" },
-    { key: "w3", label: "Fr 2. – So 4. April", note: "Nicolas bekommt den Freitag wahrscheinlich nicht frei" },
+    { key: "w3", label: "Fr 2. – So 4. April", note: "De Nicolas chan am Fritig wahrschindli nöd frei neh" },
     { key: "w4", label: "Fr 9. – So 11. April", favorite: true },
   ];
 
-  var AVAIL_LABELS = { kann: "Kann", vielleicht: "Vielleicht", nein: "Kann nicht" };
+  var AVAIL_LABELS = { kann: "Gaht", vielleicht: "Vilicht", nein: "Gaht nöd" };
 
   var MSG = {
-    name: "Bitte deinen Namen eintragen.",
-    weekend: "Bitte für jedes Wochenende eine Antwort wählen.",
-    budget: "Bitte eine ganze Zahl in CHF eingeben.",
-    ok: "Danke! Deine Antworten sind angekommen.",
-    fail: "Senden hat nicht geklappt. Prüfe deine Verbindung und versuche es nochmals.",
+    name: "Bitte trag din Name ih.",
+    weekend: "Bitte bi jedem Wuchenend öpis uswähle.",
+    budget: "Bitte e ganzi Zahl in CHF igeh.",
+    ok: "Dini Antworte sind acho.",
+    fail: "Abschicke hät nöd klappt. Prüef dini Verbindig und probier's nomal.",
   };
 
   function str(v) { return typeof v === "string" ? v.trim() : ""; }
@@ -58,7 +58,7 @@
     return { ok: false, message: MSG.fail };
   }
 
-  var api = { WEEKENDS: WEEKENDS, AVAIL_LABELS: AVAIL_LABELS, validate: validate, buildPayload: buildPayload, buildResult: buildResult };
+  var api = { MSG: MSG, WEEKENDS: WEEKENDS, AVAIL_LABELS: AVAIL_LABELS, validate: validate, buildPayload: buildPayload, buildResult: buildResult };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.JGA = api;
 })(this);
