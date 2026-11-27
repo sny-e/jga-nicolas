@@ -58,7 +58,17 @@
     return { ok: false, message: MSG.fail };
   }
 
-  var api = { MSG: MSG, WEEKENDS: WEEKENDS, AVAIL_LABELS: AVAIL_LABELS, validate: validate, buildPayload: buildPayload, buildResult: buildResult };
+  // Bricht einen hängenden Request nach ms ab (Funkloch im Zug), damit die Fehlermeldung erscheint.
+  function fetchWithTimeout(fetchFn, url, opts, ms) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms);
+    var o = Object.assign({}, opts, { signal: ctrl.signal });
+    return Promise.resolve()
+      .then(function () { return fetchFn(url, o); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  var api = { fetchWithTimeout: fetchWithTimeout, MSG: MSG, WEEKENDS: WEEKENDS, AVAIL_LABELS: AVAIL_LABELS, validate: validate, buildPayload: buildPayload, buildResult: buildResult };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.JGA = api;
 })(this);

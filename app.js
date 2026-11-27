@@ -117,11 +117,11 @@
     var btn = $("send");
     btn.disabled = true;
     btn.textContent = "Am Abschicke …";
-    fetch(ENDPOINT, {
+    JGA.fetchWithTimeout(window.fetch.bind(window), ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(JGA.buildPayload(data, key)),
-    })
+    }, 20000)
       .then(function (res) { return res.json().catch(function () { return null; }).then(function (j) { return JGA.buildResult(res.ok, j); }); })
       .catch(function () { return JGA.buildResult(false, null); })
       .then(function (r) {

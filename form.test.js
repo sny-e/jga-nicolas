@@ -80,3 +80,17 @@ test("buildResult: Erfolg und Fehler", () => {
   assert.deepEqual(JGA.buildResult(false, null), fail);
   assert.deepEqual(JGA.buildResult(true, { success: false }), fail);
 });
+
+test("fetchWithTimeout: hängender Request wird nach Frist abgebrochen", async () => {
+  const hang = (url, opts) => new Promise((_, reject) => {
+    opts.signal.addEventListener("abort", () => reject(new Error("aborted")));
+  });
+  const t0 = Date.now();
+  await assert.rejects(JGA.fetchWithTimeout(hang, "u", {}, 50));
+  assert.ok(Date.now() - t0 < 1000);
+});
+
+test("fetchWithTimeout: schnelle Antwort kommt durch", async () => {
+  const fast = async () => "res";
+  assert.equal(await JGA.fetchWithTimeout(fast, "u", {}, 1000), "res");
+});
