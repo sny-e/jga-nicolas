@@ -76,9 +76,12 @@ test("buildPayload: fehlende Stimmung als Strich", () => {
 
 test("buildResult: Erfolg und Fehler", () => {
   assert.deepEqual(JGA.buildResult(true, { success: true }), { ok: true, message: "Dini Antworte sind acho." });
-  const fail = { ok: false, message: "Abschicke het nöd klappt. Prüef dini Verbindig und probiers nomal." };
-  assert.deepEqual(JGA.buildResult(false, null), fail);
-  assert.deepEqual(JGA.buildResult(true, { success: false }), fail);
+  const net = { ok: false, message: "Abschicke het nöd klappt. Prüef dini Verbindig und probiers nomal." };
+  const srv = { ok: false, message: "Öpis isch schiefgloffe. Bitte nomal i paar Minute probiere!" };
+  assert.deepEqual(JGA.buildResult(false, null, false), net);
+  assert.deepEqual(JGA.buildResult(true, { success: false }), srv);
+  assert.deepEqual(JGA.buildResult(false, { success: false, message: "Too may requests" }), srv);
+  assert.deepEqual(JGA.buildResult(false, null), srv);
 });
 
 test("fetchWithTimeout: hängender Request wird nach Frist abgebrochen", async () => {

@@ -17,6 +17,7 @@
     budget: "Bitte e ganzi Zahl in CHF igeh.",
     ok: "Dini Antworte sind acho.",
     fail: "Abschicke het nöd klappt. Prüef dini Verbindig und probiers nomal.",
+    server: "Öpis isch schiefgloffe. Bitte nomal i paar Minute probiere!",
   };
 
   function str(v) { return typeof v === "string" ? v.trim() : ""; }
@@ -53,9 +54,10 @@
     return p;
   }
 
-  function buildResult(httpOk, json) {
+  // reached = false: keine Antwort vom Server (offline, Timeout) -> Verbindungs-Hinweis; sonst Server-Störung.
+  function buildResult(httpOk, json, reached) {
     if (httpOk && json && json.success === true) return { ok: true, message: MSG.ok };
-    return { ok: false, message: MSG.fail };
+    return { ok: false, message: reached === false ? MSG.fail : MSG.server };
   }
 
   // Bricht einen hängenden Request nach ms ab (Funkloch im Zug), damit die Fehlermeldung erscheint.

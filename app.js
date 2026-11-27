@@ -123,7 +123,7 @@
       body: JSON.stringify(JGA.buildPayload(data, key)),
     }, 20000)
       .then(function (res) { return res.json().catch(function () { return null; }).then(function (j) { return JGA.buildResult(res.ok, j); }); })
-      .catch(function () { return JGA.buildResult(false, null); })
+      .catch(function () { return JGA.buildResult(false, null, false); })
       .then(function (r) {
         if (r.ok) { thanks(data.name.trim()); return; }
         sending = false;
