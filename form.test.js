@@ -76,7 +76,7 @@ test("buildPayload: fehlende Stimmung als Strich", () => {
 
 test("buildResult: Erfolg und Fehler", () => {
   assert.deepEqual(JGA.buildResult(true, { success: true }), { ok: true, message: "Dini Antworte sind acho." });
-  const fail = { ok: false, message: "Abschicke hät nöd klappt. Prüef dini Verbindig und probier's nomal." };
+  const fail = { ok: false, message: "Abschicke het nöd klappt. Prüef dini Verbindig und probiers nomal." };
   assert.deepEqual(JGA.buildResult(false, null), fail);
   assert.deepEqual(JGA.buildResult(true, { success: false }), fail);
 });

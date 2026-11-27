@@ -16,7 +16,7 @@
     weekend: "Bitte bi jedem Wuchenend öpis uswähle.",
     budget: "Bitte e ganzi Zahl in CHF igeh.",
     ok: "Dini Antworte sind acho.",
-    fail: "Abschicke hät nöd klappt. Prüef dini Verbindig und probier's nomal.",
+    fail: "Abschicke het nöd klappt. Prüef dini Verbindig und probiers nomal.",
   };
 
   function str(v) { return typeof v === "string" ? v.trim() : ""; }
