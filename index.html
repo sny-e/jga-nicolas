@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ein Wochenende für Nicolas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #4f6655; --sage-dark: #3f5444; --paper: #f7f8f4; --card: #fff; --line: #dfe3da;
+    --line-soft: #eef0ea; --ink: #2c3a30; --muted: #6c7a6f; --gold: #b8a25f; --gold-dark: #9c874a;
+    --gold-light: #d8c792; --err: #a23b2a; --err-bg: #fbf1ee;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Karla, system-ui, sans-serif; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+
+  .hd { background: var(--sage); color: var(--paper); text-align: center; padding: 44px 24px 36px; }
+  .kick { color: var(--gold-light); letter-spacing: .04em; font-size: 14px; margin: 0 0 12px; }
+  h1 { font: 500 40px/1.08 "Cormorant Garamond", Georgia, serif; margin: 0 0 16px; }
+  h1 em { font-style: italic; }
+  .intro { margin: 0 auto; max-width: 42ch; color: #e3e9e2; font-size: 15px; }
+
+  form { padding: 20px 16px 40px; }
+  .q { background: var(--card); border: 1px solid var(--line); border-radius: 2px; padding: 18px 18px 20px; margin: 0 0 14px; }
+  .q.has-error { border-color: var(--err); background: var(--err-bg); }
+  .ql, legend.ql { display: block; font: 600 21px/1.2 "Cormorant Garamond", Georgia, serif; margin: 0 0 6px; padding: 0; }
+  .req { color: var(--gold-dark); font-family: Karla, sans-serif; font-size: 14px; font-weight: 400; }
+  fieldset { margin: 0 0 14px; min-width: 0; }
+  legend.ql { float: left; width: 100%; }
+  legend.ql + * { clear: both; }
+  .hint { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+  .err { color: var(--err); font-size: 14px; margin: 8px 0 0; font-weight: 600; }
+  .err:empty { display: none; }
+
+  input[type=text], input[type=number], textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    border: 0; border-bottom: 1px solid #b9c2b5; background: transparent; border-radius: 0; padding: 8px 0;
+  }
+  input:focus, textarea:focus { outline: none; border-bottom-color: var(--sage); box-shadow: 0 1px 0 var(--sage); }
+  textarea { min-height: 72px; resize: vertical; }
+  input[type=number] { -moz-appearance: textfield; }
+  input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .cur { display: flex; align-items: baseline; gap: 10px; }
+  .cur span { font-weight: 600; }
+
+  .wk { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+  .wk:last-of-type { border-bottom: 0; padding-bottom: 0; }
+  .wk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+  .wk-label { font-weight: 600; }
+  .badge { font-size: 12px; padding: 1px 9px; border-radius: 999px; }
+  .badge.fav { background: var(--gold); color: #fff; }
+  .badge.alt { border: 1px solid var(--line); color: var(--muted); }
+  .wk-note { flex-basis: 100%; color: var(--muted); font-size: 13px; font-style: italic; }
+  .wk.has-error .wk-label { color: var(--err); }
+
+  .pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .mood { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .pills label, .mood label { position: relative; cursor: pointer; }
+  .pills input, .mood input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pills span, .mood span {
+    display: block; text-align: center; border: 1px solid #c9d0c4; border-radius: 999px;
+    color: var(--sage); padding: 8px 4px; font-size: 14px; transition: background .15s, color .15s;
+  }
+  .mood span { font-weight: 600; font-size: 16px; }
+  .pills input:checked + span, .mood input:checked + span { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .pills input:focus-visible + span, .mood input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .moodlab { display: flex; justify-content: space-between; color: var(--muted); font-style: italic; font-size: 13px; margin-top: 6px; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .send {
+    display: block; width: 100%; margin-top: 22px; padding: 15px; border: 0; border-radius: 999px;
+    background: var(--gold); color: #fff; font: 700 16px Karla, sans-serif; letter-spacing: .03em; cursor: pointer;
+  }
+  .send:hover { background: var(--gold-dark); }
+  .send:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
+  .send:disabled { opacity: .6; cursor: default; }
+  .status { text-align: center; margin: 14px 0 0; font-weight: 600; color: var(--err); }
+  .status:empty { display: none; }
+
+  .thanks { text-align: center; padding: 48px 24px; }
+  .thanks h2 { font: 500 34px/1.1 "Cormorant Garamond", Georgia, serif; margin: 0 0 12px; color: var(--sage); }
+  .thanks p { color: var(--muted); margin: 0 auto; max-width: 38ch; }
+  .foot { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 32px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <p class="kick">Junggesellenabschied 2027</p>
+    <h1><em>Ein Wochenende</em> für Nicolas</h1>
+    <p class="intro">Hoi! Bevor Nicolas heiratet, ziehen wir ein Wochenende mit ihm los. Dario und Eric organisieren den Junggesellenabschied, und mit deinen Antworten legen wir Datum, Ziel und Budget fest. Dauert etwa 3 Minuten.</p>
+  </header>
+
+  <noscript><p class="foot">Bitte JavaScript einschalten, damit du den Fragebogen absenden kannst.</p></noscript>
+
+  <main id="main">
+    <form id="jga" novalidate>
+      <div class="q" data-field="name">
+        <label class="ql" for="name">Dein Name <span class="req">Pflicht</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="Vor- und Nachname">
+        <p class="err" id="err-name"></p>
+      </div>
+
+      <fieldset class="q" data-field="weekends">
+        <legend class="ql">Wann kannst du? <span class="req">Pflicht</span></legend>
+        <p class="hint">Jeweils Freitagvormittag bis Sonntagnachmittag.</p>
+        <div id="weekends"></div>
+        <p class="err" id="err-weekends"></p>
+      </fieldset>
+
+      <div class="q">
+        <label class="ql" for="destination">Wohin soll es gehen?</label>
+        <p class="hint">Mit dem Zug ab Zürich, höchstens 5 Stunden pro Weg.</p>
+        <textarea id="destination" name="destination" placeholder="Städte, Regionen, Ideen …"></textarea>
+      </div>
+
+      <div class="q" data-field="budget">
+        <label class="ql" for="budget">Wie viel willst du höchstens ausgeben? <span class="req">Pflicht</span></label>
+        <p class="hint">Alles inklusive: Zug, Unterkunft, Essen, Aktivitäten und dein Anteil für Nicolas.</p>
+        <div class="cur"><span>CHF</span><input type="number" id="budget" name="budget" inputmode="numeric" min="1" step="1"></div>
+        <p class="err" id="err-budget"></p>
+      </div>
+
+      <div class="q">
+        <label class="ql" for="activities">Was möchtest du unternehmen?</label>
+        <textarea id="activities" name="activities" placeholder="Aktivitäten, Wünsche, Erlebnisse …"></textarea>
+      </div>
+
+      <fieldset class="q">
+        <legend class="ql">Welche Stimmung wünschst du dir?</legend>
+        <div class="mood" id="mood"></div>
+        <div class="moodlab" aria-hidden="true"><span>Gemütlich</span><span>Eskalation</span></div>
+      </fieldset>
+
+      <div class="q">
+        <label class="ql" for="remarks">Bemerkungen</label>
+        <textarea id="remarks" name="remarks" placeholder="Alles, was sonst noch wichtig ist"></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off"></label></div>
+
+      <button class="send" type="submit" id="send">Antworten senden</button>
+      <p class="status" id="status" role="alert"></p>
+    </form>
+  </main>
+  <p class="foot">Deine Antworten gehen direkt an Dario und Eric.</p>
+</div>
+<script src="config.js"></script>
+<script src="form.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
