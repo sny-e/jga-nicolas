@@ -55,7 +55,7 @@
     JGA.WEEKENDS.forEach(function (w) { avail[w.key] = checked("avail-" + w.key); });
     return {
       name: $("name").value, avail: avail, destination: $("destination").value, budget: $("budget").value,
-      activities: $("activities").value, mood: checked("mood"), remarks: $("remarks").value, botcheck: $("botcheck").value,
+      activities: $("activities").value, mood: checked("mood"), remarks: $("remarks").value, botcheck: $("botcheck").checked,
     };
   }
 

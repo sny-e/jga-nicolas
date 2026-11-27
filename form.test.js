@@ -5,7 +5,7 @@ const JGA = require("./form.js");
 const full = () => ({
   name: "  Max Muster ",
   avail: { w1: "nein", w2: "vielleicht", w3: "kann", w4: "kann" },
-  destination: "", budget: "400", activities: "Rafting", mood: "4", remarks: "", botcheck: "",
+  destination: "", budget: "400", activities: "Rafting", mood: "4", remarks: "", botcheck: false,
 });
 
 test("WEEKENDS: vier Wochenenden chronologisch mit Favorit und Hinweis", () => {
@@ -59,7 +59,14 @@ test("buildPayload: Klartext-Felder für die Mail", () => {
   assert.equal(p["Aktivitäten"], "Rafting");
   assert.equal(p["Stimmung (1–5)"], "4");
   assert.equal(p["Bemerkungen"], "–");
-  assert.equal(p.botcheck, "");
+  assert.equal(p.botcheck, false);
+});
+
+test("buildPayload: Honeypot als Boolean (Web3Forms-Checkbox)", () => {
+  const d = full(); d.botcheck = true;
+  assert.equal(JGA.buildPayload(d, "K").botcheck, true);
+  delete d.botcheck;
+  assert.equal(JGA.buildPayload(d, "K").botcheck, false);
 });
 
 test("buildPayload: fehlende Stimmung als Strich", () => {

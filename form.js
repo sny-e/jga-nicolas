@@ -49,7 +49,7 @@
     p["Aktivitäten"] = orDash(data.activities);
     p["Stimmung (1–5)"] = orDash(data.mood);
     p["Bemerkungen"] = orDash(data.remarks);
-    p.botcheck = data.botcheck || "";
+    p.botcheck = data.botcheck === true;
     return p;
   }
 
